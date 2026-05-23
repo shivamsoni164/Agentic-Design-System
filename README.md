@@ -146,25 +146,11 @@ node extract.js --token=figd_aBcDeFgH... --file=sEODkcKms07kYnLEycwnoz
 
 Stories are the files that tell Storybook how to display each component. You generate them from your `summary.md` using AI.
 
-**Option A — Use the web app (easiest)**
-1. Open `3-generate-stories/index.html` in your browser
-2. Paste your `summary.md` content
-3. Enter your Anthropic API key (get one free at [console.anthropic.com](https://console.anthropic.com))
-4. Click **Generate Stories**
-5. Download the generated files into `2-storybook/src/stories/`
-
-**Option B — Use Cursor AI (free, no API key needed)**
-1. Open `summary.md` in Cursor
-2. Open Cursor AI chat (Cmd/Ctrl + L)
-3. Paste the prompt from `prompts/generate-stories.md`
-4. Save each generated file into `2-storybook/src/stories/`
-
-**Option C — Use Claude, ChatGPT or Gemini**
 1. Open the prompt from `prompts/generate-stories.md`
-2. Paste your `summary.md` content after the prompt
-3. Copy each generated story file into `2-storybook/src/stories/`
-
-> See `3-generate-stories/README.md` for detailed instructions.
+2. Copy the full prompt
+3. Open [Claude.ai](https://claude.ai), ChatGPT, or Gemini
+4. Paste the prompt and add your `summary.md` content at the end
+5. Copy each generated story file into `2-storybook/src/stories/
 
 ---
 
