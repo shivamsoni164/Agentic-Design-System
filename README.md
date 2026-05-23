@@ -2,7 +2,7 @@
 
 Turn any Figma design system into an AI-powered component library — no coding experience required.
 
-**What you will build:** A Storybook where AI agents (like Claude Code or Cursor AI) can read your design system and automatically generate on-brand UI from plain English descriptions.
+**What you will build:** A Storybook where AI agents (like Cursor AI or Claude) can read your design system and automatically generate on-brand UI from plain English descriptions.
 
 **Works with any Figma design system.** Bring your own file.
 
@@ -44,27 +44,23 @@ You should see something like `v18.0.0` or higher.
 
 ---
 
-## Quick Start
+## Quick Start — 3 commands only
 
 ```bash
 # 1. Clone this repo
-git clone https://github.com/YOUR_USERNAME/agentic-design-system
-cd agentic-design-system
+git clone https://github.com/shivamsoni164/Agentic-Design-System
+cd Agentic-Design-System
 
 # 2. Extract your design system from Figma
 cd 1-extract
-node extract.js --token=YOUR_FIGMA_TOKEN --file=YOUR_FILE_KEY
+node extract.js --token="YOUR_FIGMA_TOKEN" --file="YOUR_FILE_KEY"
 
-# 3. Generate Storybook stories from your extraction
-# Paste summary.md into the web app at 3-generate-stories/index.html
-
-# 4. Set up and run Storybook
-cd ../2-storybook
-npm install
-npm run storybook
+# 3. Run setup — builds everything automatically
+cd ..
+node setup.js
 ```
 
-Opens at **http://localhost:6006**
+That's it. Setup creates your Storybook, installs all packages, and tells you exactly what to do next.
 
 ---
 
@@ -88,7 +84,7 @@ Your file key is in the Figma URL:
 ```
 https://www.figma.com/design/THIS-IS-YOUR-FILE-KEY/Your-File-Name
 ```
-Copy and save it — you will need it in Step 3.
+Copy and save it — you will need it in Step 2.
 
 ---
 
@@ -110,7 +106,14 @@ A personal access token lets the extraction script read your Figma file. It is f
 
 ### Step 3 — Extract your design system
 
-The extraction script reads your Figma file and outputs three files:
+```bash
+cd 1-extract
+node extract.js --token="YOUR_TOKEN" --file="YOUR_FILE_KEY"
+```
+
+**Always wrap your token and file key in quotes** — this prevents hidden character errors.
+
+The script outputs three files:
 
 | Output file | What it contains |
 |---|---|
@@ -118,69 +121,66 @@ The extraction script reads your Figma file and outputs three files:
 | `components.json` | Every component with variant properties |
 | `summary.md` | Human-readable overview — this is what AI reads |
 
-**Run the extraction:**
-
-```bash
-cd 1-extract
-node extract.js --token=YOUR_TOKEN --file=YOUR_FILE_KEY
-```
-
-**Example:**
-```bash
-node extract.js --token=figd_aBcDeFgH... --file=sEODkcKms07kYnLEycwnoz
-```
-
 **Success looks like:**
 ```
 ✅ Done!
    tokens.json     → 42 colors, 8 text styles
    components.json → 24 components
-   summary.md      → human-readable overview
+   summary.md      → paste this into the story generator
 ```
 
 > See `1-extract/README.md` for troubleshooting.
 
 ---
 
-### Step 4 — Generate your Storybook stories
+### Step 4 — Run setup
 
-Stories are the files that tell Storybook how to display each component. You generate them from your `summary.md` using AI.
+Go back to the root folder and run setup:
 
-1. Open the prompt from `prompts/generate-stories.md`
-2. Copy the full prompt
-3. Open [Claude.ai](https://claude.ai), ChatGPT, or Gemini
-4. Paste the prompt and add your `summary.md` content at the end
-5. Copy each generated story file into `2-storybook/src/stories/
+```bash
+cd ..
+node setup.js
+```
+
+This automatically:
+- Creates the `2-storybook` folder with correct structure
+- Writes all config files (no hidden folders)
+- Installs all packages
+- Adds a story validator to catch errors before running Storybook
 
 ---
 
-### Step 5 — Set up Storybook
+### Step 5 — Generate your stories
+
+Stories are the files that tell Storybook how to display each component. You generate them from your `summary.md` using any free AI.
+
+1. Open `1-extract/summary.md` — copy all the contents
+2. Open `prompts/generate-stories.md` — copy the prompt
+3. Go to [claude.ai](https://claude.ai), ChatGPT, or Gemini (all free)
+4. Paste the prompt first, then paste your `summary.md` content after it
+5. The AI will generate story files one by one
+6. Save each file into `2-storybook/src/stories/` with the filename the AI suggests
+
+---
+
+### Step 6 — Validate your stories
+
+Before running Storybook, check your story files for errors:
 
 ```bash
 cd 2-storybook
-npm install
+npm run validate
 ```
 
-You will see: `added X packages` — that means it worked.
+If it finds errors it will tell you exactly which file and what to fix. If all files pass:
 
-**Your folder structure should look like this:**
 ```
-2-storybook/
-├── .storybook/
-│   ├── main.js
-│   └── preview.jsx
-├── src/
-│   └── stories/
-│       ├── Button.stories.jsx      ← generated in Step 4
-│       ├── Input.stories.jsx
-│       └── (your other stories)
-├── package.json
-└── README.md
+✅ All story files look good!
 ```
 
 ---
 
-### Step 6 — Run Storybook
+### Step 7 — Run Storybook
 
 ```bash
 npm run storybook
@@ -192,22 +192,18 @@ You will see all your components listed on the left. Click any component to see 
 
 **To stop Storybook:** Press `Ctrl + C` in the terminal.
 
-> See `2-storybook/README.md` for troubleshooting.
-
 ---
 
-### Step 7 — Build UI with AI
+### Step 8 — Build UI with AI
 
-Now the fun part. With Storybook running, use AI to generate UI from plain English.
+Now the fun part. With Storybook running, use Cursor AI to generate UI from plain English.
 
-**Using Cursor AI (free):**
+1. Open Cursor AI chat: `Cmd + L` (Mac) or `Ctrl + L` (Windows)
+2. Use the prompt from `prompts/build-ui.md`
 
-Open Cursor AI chat and use the prompt from `prompts/build-ui.md`. For example:
+Example:
 
 > I have a design system running at http://localhost:6006. Using the components from this design system, build me a user settings page with a name input, email input, notification toggle, and a save button.
-
-**Using Claude Code (advanced):**
-See `prompts/build-ui.md` for setup instructions.
 
 The AI reads your Storybook, learns your exact components, colors, and tokens, and generates code that matches your design system precisely.
 
@@ -225,43 +221,45 @@ Ready-to-use prompts are in the `prompts/` folder:
 
 ---
 
-## Troubleshooting
-
-| Error | Fix |
-|---|---|
-| `node: command not found` | Install Node.js from nodejs.org |
-| `ENOENT: package.json not found` | Run `cd 2-storybook` first, then `npm install` |
-| `NoMetaError: missing default export` | Your story file is missing `export default { title: ... }` |
-| `Couldn't find any stories` | Make sure stories are in `src/stories/` not just `stories/` |
-| Figma API error: invalid token | Token expired — create a new one in Figma Settings |
-| Figma API error: file not found | Wrong file key — copy it again from the Figma URL |
-| Port 6006 in use | Run `npm run storybook -- --port 6007` |
-
----
-
 ## Folder Structure
 
 ```
 agentic-design-system/
 ├── README.md                    ← You are here
+├── setup.js                     ← Run this after extraction
 ├── 1-extract/
 │   ├── extract.js               ← Figma extraction script
 │   └── README.md
-├── 2-storybook/
-│   ├── .storybook/
+├── 2-storybook/                 ← Created automatically by setup.js
+│   ├── storybook-config/        ← Storybook config (visible, not hidden)
+│   │   ├── main.js
+│   │   └── preview.jsx
 │   ├── src/stories/             ← Your generated stories go here
-│   ├── package.json
-│   └── README.md
-├── 3-generate-stories/
-│   ├── index.html               ← Web app to generate stories
-│   └── README.md
+│   ├── validate-stories.js      ← Checks stories for errors
+│   └── package.json
 ├── prompts/
 │   ├── generate-stories.md
 │   ├── build-ui.md
 │   └── add-component.md
-└── docs/
-    └── workshop-guide.docx
+├── LICENSE
+└── .gitignore
 ```
+
+---
+
+## Troubleshooting
+
+| Error | Fix |
+|---|---|
+| `node: command not found` | Install Node.js from nodejs.org |
+| `Invalid character in header` | Wrap your token in quotes: `--token="YOUR_TOKEN"` |
+| `No summary.md found` | Run the extraction script first: `cd 1-extract && node extract.js ...` |
+| `Wrong folder` error from setup.js | Run `cd ..` first to go back to root, then `node setup.js` |
+| `SyntaxError` in a story file | Run `npm run validate` — it will tell you which file has the error. Delete that file and regenerate it |
+| `Couldn't find any stories` | Make sure stories are in `2-storybook/src/stories/` |
+| Figma API error: invalid token | Token expired — create a new one in Figma Settings |
+| Figma API error: file not found | Wrong file key — copy it again from the Figma URL |
+| Port 6006 in use | Run `npm run storybook -- --port 6007` |
 
 ---
 
